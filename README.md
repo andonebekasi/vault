@@ -1,6 +1,9 @@
 # HashiCorp Vault — Simulasi Docker Compose (Single Node & Multi Node 3-Node HA)
 
-Proyek ini menyediakan simulasi **HashiCorp Vault** berbasis Docker Compose yang siap dipakai, dilengkapi bash script `start.sh` dan `stop.sh` untuk memilih arsitektur **Single Node (1 Node)** maupun **Multi Node High Availability (3 Node Raft + HAProxy Load Balancer)**, serta sudah dikonfigurasi agar **dapat diakses dari host lain di jaringan (LAN/VPN/Remote)**.
+🌐 **Bahasa / Language:** **🇮🇩 Bahasa Indonesia (Default)** | [🇬🇧 English](./README.en.md)  
+📚 **Dokumentasi Resmi HashiCorp Vault:** [https://developer.hashicorp.com/vault](https://developer.hashicorp.com/vault)
+
+Proyek ini menyediakan simulasi [**HashiCorp Vault**](https://developer.hashicorp.com/vault) berbasis Docker Compose yang siap dipakai, dilengkapi bash script `install.sh`, `install-docker.sh`, `start.sh`, dan `stop.sh` untuk instalasi satu baris (`curl`), pengecekan/instalasi otomatis Docker & Docker Compose, serta pemilihan arsitektur **Single Node (1 Node)** maupun **Multi Node High Availability (3 Node Raft + HAProxy Load Balancer)** yang sudah dikonfigurasi agar **dapat diakses dari host lain di jaringan (LAN/VPN/Remote)**.
 
 ---
 
@@ -8,12 +11,13 @@ Proyek ini menyediakan simulasi **HashiCorp Vault** berbasis Docker Compose yang
 
 1. [Versi & Komponen](#1-versi--komponen)
 2. [Arsitektur & Struktur Direktori](#2-arsitektur--struktur-direktori)
-3. [Cara Penggunaan (Start & Stop)](#3-cara-penggunaan-start--stop)
+3. [Cara Instalasi & Penggunaan (Install, Start & Stop)](#3-cara-instalasi--penggunaan-install-start--stop)
 4. [Akses dari Host Lain (Remote Access)](#4-akses-dari-host-lain-remote-access)
 5. [Cara Akses Vault: GUI (Web UI), CLI, dan API](#5-cara-akses-vault-gui-web-ui-cli-dan-api)
 6. [Inisialisasi & Unseal Manual + Simulasi Failover](#6-inisialisasi--unseal-manual--simulasi-failover)
 7. [Apa Itu HashiCorp Vault & Fungsinya?](#7-apa-itu-hashicorp-vault--fungsinya)
 8. [Use Case & Dukungan Database Secret Management](#8-use-case--dukungan-database-secret-management)
+9. [Referensi Resmi (Official HashiCorp Vault Documentation)](#9-referensi-resmi-official-hashicorp-vault-documentation)
 
 ---
 
@@ -93,12 +97,13 @@ Mensimulasikan arsitektur produksi High Availability (HA) dengan toleransi kegag
 │       ├── vault-3.hcl          # Konfigurasi Node 3 (Raft + retry_join)
 │       └── haproxy.cfg          # Konfigurasi Load Balancer HAProxy
 ├── keys/                        # (Otomatis dibuat saat --auto-init) Menyimpan unseal keys & root token
-└── README.md                    # Dokumentasi ini
+├── README.md                    # Dokumentasi Bahasa Indonesia (Default)
+└── README.en.md                 # Dokumentasi Bahasa Inggris (English)
 ```
 
 ---
 
-## 3. Cara Penggunaan (Start & Stop)
+## 3. Cara Instalasi & Penggunaan (Install, Start & Stop)
 
 ### Instalasi Cepat via `curl` dari Repository (Single Node & Multi Node)
 
@@ -272,7 +277,7 @@ Simulasi ini dirancang agar bisa diakses bukan hanya dari `localhost`, tetapi ju
    Jika berhasil dan Vault sudah unsealed, akan muncul respons JSON dengan HTTP `200`.
 
 > **Catatan Produksi (TLS/HTTPS):**
-> Simulasi ini menggunakan HTTP (`tls_disable = true`) demi kemudahan pengujian tanpa sertifikat SSL. Untuk lingkungan staging/produksi yang diakses lintas jaringan, **wajib aktifkan TLS** (baik langsung pada `listener "tcp"` Vault maupun terminasi HTTPS di Reverse Proxy/Load Balancer).
+> Simulasi ini menggunakan HTTP (`tls_disable = true`) demi kemudahan pengujian tanpa sertifikat SSL. Untuk lingkungan staging/produksi yang diakses lintas jaringan, **wajib aktifkan TLS** (baik langsung pada [`listener "tcp"` Vault](https://developer.hashicorp.com/vault/docs/configuration/listener/tcp) maupun terminasi HTTPS di Reverse Proxy/Load Balancer).
 
 ---
 
@@ -302,7 +307,7 @@ Simulasi ini dirancang agar bisa diakses bukan hanya dari `localhost`, tetapi ju
 ### B. Akses via CLI (Vault CLI)
 
 #### Opsi 1: Menggunakan Vault CLI dari Host Lain (Remote)
-Install HashiCorp Vault CLI di mesin klien (Linux/macOS/Windows) sesuai panduan resmi HashiCorp, lalu arahkan `VAULT_ADDR` ke server Vault:
+Install HashiCorp Vault CLI di mesin klien (Linux/macOS/Windows) sesuai [panduan instalasi resmi HashiCorp Vault](https://developer.hashicorp.com/vault/install), lalu arahkan `VAULT_ADDR` ke server Vault:
 
 ```bash
 # 1. Set alamat server Vault (ganti dengan IP server Docker Anda)
@@ -338,7 +343,7 @@ docker exec -it -e VAULT_TOKEN=<ROOT_TOKEN> vault-1 vault operator raft list-pee
 
 ### C. Akses via HTTP REST API (`curl`)
 
-Semua operasi di Vault dapat diakses melalui REST API (cocok untuk integrasi CI/CD dan aplikasi):
+Semua operasi di Vault dapat diakses melalui [HTTP REST API resmi Vault](https://developer.hashicorp.com/vault/api-docs) (cocok untuk integrasi CI/CD dan aplikasi):
 
 ```bash
 # Cek status health (tanpa token)
@@ -533,3 +538,32 @@ username           v-token-app-read-k9x2m1-1796102500
 ```
 
 Setelah `1h` berlalu (atau ketika lease di-revoke), Vault secara otomatis menjalankan `revocation_statements` dan menghapus user tersebut dari PostgreSQL.
+
+---
+
+## 9. Referensi Resmi (Official HashiCorp Vault Documentation)
+
+Seluruh konsep, konfigurasi, CLI, dan API dalam simulasi ini merujuk pada portal resmi **HashiCorp Developer — Vault**:
+
+| Topik | URL Resmi |
+| :--- | :--- |
+| **Portal Utama HashiCorp Vault** | https://developer.hashicorp.com/vault |
+| **Dokumentasi Resmi Vault** | https://developer.hashicorp.com/vault/docs |
+| **Instalasi Resmi Vault (CLI & Server)** | https://developer.hashicorp.com/vault/install |
+| **Tutorial Resmi HashiCorp Vault** | https://developer.hashicorp.com/vault/tutorials |
+| **Referensi HTTP API** | https://developer.hashicorp.com/vault/api-docs |
+| **Health Check API (`/v1/sys/health`)** | https://developer.hashicorp.com/vault/api-docs/system/health |
+| **Referensi Perintah Vault CLI** | https://developer.hashicorp.com/vault/docs/commands |
+| **Integrated Storage (Raft)** | https://developer.hashicorp.com/vault/docs/configuration/storage/raft |
+| **High Availability (HA) Concepts** | https://developer.hashicorp.com/vault/docs/concepts/ha |
+| **Seal / Unseal & Auto-Unseal** | https://developer.hashicorp.com/vault/docs/concepts/seal |
+| **TCP Listener & Konfigurasi TLS** | https://developer.hashicorp.com/vault/docs/configuration/listener/tcp |
+| **Secrets Engines Overview** | https://developer.hashicorp.com/vault/docs/secrets |
+| **KV Secrets Engine (Version 2)** | https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2 |
+| **Database Secrets Engine** | https://developer.hashicorp.com/vault/docs/secrets/databases |
+| **PostgreSQL Database Secrets Engine** | https://developer.hashicorp.com/vault/docs/secrets/databases/postgresql |
+| **Transit Secrets Engine (Encryption as a Service)** | https://developer.hashicorp.com/vault/docs/secrets/transit |
+| **PKI Secrets Engine (Internal CA / TLS)** | https://developer.hashicorp.com/vault/docs/secrets/pki |
+| **Auth Methods** | https://developer.hashicorp.com/vault/docs/auth |
+| **ACL Policies** | https://developer.hashicorp.com/vault/docs/concepts/policies |
+| **Audit Devices & Logging** | https://developer.hashicorp.com/vault/docs/audit |
