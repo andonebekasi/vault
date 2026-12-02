@@ -1,0 +1,33 @@
+name: vault-single
+
+services:
+  vault:
+    image: hashicorp/vault:${VAULT_VERSION:-2.2.2}
+    container_name: vault-single
+    hostname: vault-single
+    restart: unless-stopped
+    command: ["server"]
+    environment:
+      # Agar perintah `docker exec vault-single vault ...` langsung memakai HTTP lokal
+      VAULT_ADDR: "http://127.0.0.1:8200"
+      # Alamat API yang diiklankan ke client / host lain
+      VAULT_API_ADDR: "http://${VAULT_HOST_IP:-127.0.0.1}:${VAULT_API_PORT:-8200}"
+      VAULT_CLUSTER_ADDR: "http://vault-single:8201"
+      VAULT_LOG_LEVEL: "info"
+    ports:
+      # Bind ke 0.0.0.0 agar dapat diakses dari host lain di jaringan
+      - "0.0.0.0:${VAULT_API_PORT:-8200}:8200"
+    volumes:
+      - ./config/single/vault.hcl:/vault/config/vault.hcl:ro
+      - vault_single_data:/vault/file
+    networks:
+      - vault_single_net
+
+volumes:
+  vault_single_data:
+    name: vault_single_data
+
+networks:
+  vault_single_net:
+    name: vault_single_net
+    driver: bridge

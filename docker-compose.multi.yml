@@ -1,0 +1,93 @@
+name: vault-multi
+
+services:
+  vault-1:
+    image: hashicorp/vault:${VAULT_VERSION:-2.2.2}
+    container_name: vault-1
+    hostname: vault-1
+    restart: unless-stopped
+    command: ["server"]
+    environment:
+      VAULT_ADDR: "http://127.0.0.1:8200"
+      # Alamat API publik untuk redirect/akses langsung dari host lain
+      VAULT_API_ADDR: "http://${VAULT_HOST_IP:-127.0.0.1}:${VAULT_NODE1_PORT:-8201}"
+      # Alamat komunikasi internal antar node Raft
+      VAULT_CLUSTER_ADDR: "http://vault-1:8201"
+      VAULT_LOG_LEVEL: "info"
+    ports:
+      - "0.0.0.0:${VAULT_NODE1_PORT:-8201}:8200"
+    volumes:
+      - ./config/multi/vault-1.hcl:/vault/config/vault.hcl:ro
+      - vault_node1_data:/vault/file
+    networks:
+      - vault_multi_net
+
+  vault-2:
+    image: hashicorp/vault:${VAULT_VERSION:-2.2.2}
+    container_name: vault-2
+    hostname: vault-2
+    restart: unless-stopped
+    command: ["server"]
+    environment:
+      VAULT_ADDR: "http://127.0.0.1:8200"
+      VAULT_API_ADDR: "http://${VAULT_HOST_IP:-127.0.0.1}:${VAULT_NODE2_PORT:-8202}"
+      VAULT_CLUSTER_ADDR: "http://vault-2:8201"
+      VAULT_LOG_LEVEL: "info"
+    ports:
+      - "0.0.0.0:${VAULT_NODE2_PORT:-8202}:8200"
+    volumes:
+      - ./config/multi/vault-2.hcl:/vault/config/vault.hcl:ro
+      - vault_node2_data:/vault/file
+    networks:
+      - vault_multi_net
+
+  vault-3:
+    image: hashicorp/vault:${VAULT_VERSION:-2.2.2}
+    container_name: vault-3
+    hostname: vault-3
+    restart: unless-stopped
+    command: ["server"]
+    environment:
+      VAULT_ADDR: "http://127.0.0.1:8200"
+      VAULT_API_ADDR: "http://${VAULT_HOST_IP:-127.0.0.1}:${VAULT_NODE3_PORT:-8203}"
+      VAULT_CLUSTER_ADDR: "http://vault-3:8201"
+      VAULT_LOG_LEVEL: "info"
+    ports:
+      - "0.0.0.0:${VAULT_NODE3_PORT:-8203}:8200"
+    volumes:
+      - ./config/multi/vault-3.hcl:/vault/config/vault.hcl:ro
+      - vault_node3_data:/vault/file
+    networks:
+      - vault_multi_net
+
+  haproxy:
+    image: haproxy:${HAPROXY_VERSION:-3.0-alpine}
+    container_name: vault-haproxy
+    hostname: vault-haproxy
+    restart: unless-stopped
+    depends_on:
+      - vault-1
+      - vault-2
+      - vault-3
+    ports:
+      # Entrypoint utama Vault API & GUI (otomatis route ke Active Leader)
+      - "0.0.0.0:${VAULT_API_PORT:-8200}:8200"
+      # HAProxy Stats Dashboard
+      - "0.0.0.0:${HAPROXY_STATS_PORT:-8404}:8404"
+    volumes:
+      - ./config/multi/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      - vault_multi_net
+
+volumes:
+  vault_node1_data:
+    name: vault_node1_data
+  vault_node2_data:
+    name: vault_node2_data
+  vault_node3_data:
+    name: vault_node3_data
+
+networks:
+  vault_multi_net:
+    name: vault_multi_net
+    driver: bridge
