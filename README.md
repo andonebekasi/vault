@@ -80,6 +80,7 @@ Mensimulasikan arsitektur produksi High Availability (HA) dengan toleransi kegag
 ├── .gitignore                   # Mencegah file .env & folder keys/ masuk ke git
 ├── docker-compose.single.yml    # Compose untuk Vault Single Node
 ├── docker-compose.multi.yml     # Compose untuk Vault Multi Node (3 Node + HAProxy)
+├── install-docker.sh            # Script universal cek & install Docker + Docker Compose (semua OS Linux)
 ├── start.sh                     # Script bash untuk menjalankan Vault (Single / Multi)
 ├── stop.sh                      # Script bash untuk menghentikan / reset Vault
 ├── config/
@@ -100,10 +101,49 @@ Mensimulasikan arsitektur produksi High Availability (HA) dengan toleransi kegag
 
 ### Prasyarat
 - **Docker** dan **Docker Compose v2+** (`docker compose version`) terpasang dan berjalan.
+  - Jika belum terpasang, gunakan script `install-docker.sh` (lihat panduan di bawah).
 - (Opsional) Salin `.env.example` menjadi `.env` jika ingin mengubah port default, versi Vault, atau IP host tetap:
   ```bash
   cp .env.example .env
   ```
+
+### Cek & Install Docker / Docker Compose (`./install-docker.sh`)
+
+Script `install-docker.sh` secara otomatis mengecek ketersediaan `curl`, **Docker Engine**, **Docker Compose v2 plugin**, serta status Docker daemon. Jika belum terpasang, script akan menginstall `curl` (bila diperlukan) dan memasang Docker + Docker Compose dari **repository resmi** sesuai distro Linux yang digunakan (**Debian/Ubuntu/Mint/Pop!_OS/Kali/Raspbian, Fedora, RHEL/CentOS/Rocky/AlmaLinux/Oracle Linux, Amazon Linux 2/2023, openSUSE/SLES, Arch/Manjaro, Alpine Linux**, serta fallback resmi `get.docker.com` untuk distro lainnya).
+
+#### A. Jalankan Langsung via `curl` dari Repository (Tanpa Clone)
+```bash
+# Cek dan otomatis install Docker + Docker Compose jika belum terpasang
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install-docker.sh | bash
+
+# Hanya cek status instalasi tanpa menginstall apapun
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install-docker.sh | bash -s -- --check-only
+
+# Install tanpa menambahkan user ke grup docker
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install-docker.sh | bash -s -- --yes --skip-group
+```
+
+#### B. Jalankan dari Lokal (Setelah Clone Repo)
+```bash
+# Cek status dan install secara interaktif (minta konfirmasi)
+./install-docker.sh
+
+# Hanya cek status curl, Docker, Docker Compose, dan daemon
+./install-docker.sh --check-only
+
+# Cek dan langsung install otomatis tanpa konfirmasi
+./install-docker.sh --yes
+
+# Lihat daftar opsi lengkap
+./install-docker.sh --help
+```
+
+> **Catatan setelah instalasi baru:**
+> Script otomatis mengaktifkan service Docker dan menambahkan user Anda ke grup `docker`. Agar perintah `docker` dan `./start.sh` bisa langsung dijalankan tanpa `sudo` di sesi terminal saat ini, jalankan:
+> ```bash
+> newgrp docker
+> ```
+> (atau logout lalu login ulang).
 
 ### Menjalankan Vault (`./start.sh`)
 
