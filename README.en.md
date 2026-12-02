@@ -1,6 +1,7 @@
 # HashiCorp Vault — Docker Compose Simulation (Single Node & Multi Node 3-Node HA)
 
 🌐 **Language / Bahasa:** [🇮🇩 Bahasa Indonesia (Default)](./README.md) | **🇬🇧 English**  
+🛠️ **CLI Cheatsheet & Troubleshooting:** [TROUBLESHOOTING-CHEATSHEET.en.md](./TROUBLESHOOTING-CHEATSHEET.en.md) | [Bahasa Indonesia](./TROUBLESHOOTING-CHEATSHEET.md)  
 📚 **Official HashiCorp Vault Documentation:** [https://developer.hashicorp.com/vault](https://developer.hashicorp.com/vault)
 
 This project provides a ready-to-use [**HashiCorp Vault**](https://developer.hashicorp.com/vault) simulation powered by Docker Compose, complete with `install.sh`, `install-docker.sh`, `start.sh`, and `stop.sh` bash scripts for one-line `curl` installation, automatic Docker & Docker Compose checking/installation, and switching between **Single Node (1 Node)** and **Multi Node High Availability (3-Node Raft Cluster + HAProxy Load Balancer)** architectures — pre-configured for **remote access from other hosts over the network (LAN/VPN/Remote)**.
@@ -80,25 +81,27 @@ Simulates a production High Availability (HA) architecture capable of tolerating
 
 ```text
 .
-├── .env.example                 # Environment configuration template
-├── .gitignore                   # Prevents .env & keys/ folder from being committed to git
-├── docker-compose.single.yml    # Compose file for Vault Single Node
-├── docker-compose.multi.yml     # Compose file for Vault Multi Node (3 Nodes + HAProxy)
-├── install.sh                   # One-line Vault installer script (Single / Multi Node) via curl
-├── install-docker.sh            # Universal Docker + Docker Compose checker & installer (all Linux OS)
-├── start.sh                     # Bash script to start Vault (Single / Multi)
-├── stop.sh                      # Bash script to stop / reset Vault
+├── .env.example                     # Environment configuration template
+├── .gitignore                       # Prevents .env & keys/ folder from being committed to git
+├── docker-compose.single.yml        # Compose file for Vault Single Node
+├── docker-compose.multi.yml         # Compose file for Vault Multi Node (3 Nodes + HAProxy)
+├── install.sh                       # One-line Vault installer script (Single / Multi Node) via curl
+├── install-docker.sh                # Universal Docker + Docker Compose checker & installer (all Linux OS)
+├── start.sh                         # Bash script to start Vault (Single / Multi)
+├── stop.sh                          # Bash script to stop / reset Vault
 ├── config/
 │   ├── single/
-│   │   └── vault.hcl            # Vault Single Node configuration
+│   │   └── vault.hcl                # Vault Single Node configuration
 │   └── multi/
-│       ├── vault-1.hcl          # Node 1 configuration (Raft + retry_join)
-│       ├── vault-2.hcl          # Node 2 configuration (Raft + retry_join)
-│       ├── vault-3.hcl          # Node 3 configuration (Raft + retry_join)
-│       └── haproxy.cfg          # HAProxy Load Balancer configuration
-├── keys/                        # (Auto-created on --auto-init) Stores unseal keys & root token
-├── README.md                    # Indonesian Documentation (Default)
-└── README.en.md                 # English Documentation (This file)
+│       ├── vault-1.hcl              # Node 1 configuration (Raft + retry_join)
+│       ├── vault-2.hcl              # Node 2 configuration (Raft + retry_join)
+│       ├── vault-3.hcl              # Node 3 configuration (Raft + retry_join)
+│       └── haproxy.cfg              # HAProxy Load Balancer configuration
+├── keys/                            # (Auto-created on --auto-init) Stores unseal keys & root token
+├── README.md                        # Indonesian Documentation (Default)
+├── README.en.md                     # English Documentation (This file)
+├── TROUBLESHOOTING-CHEATSHEET.md    # CLI Cheatsheet & Troubleshooting Guide (Indonesian)
+└── TROUBLESHOOTING-CHEATSHEET.en.md # CLI Cheatsheet & Troubleshooting Guide (English)
 ```
 
 ---

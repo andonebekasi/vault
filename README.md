@@ -1,6 +1,7 @@
 # HashiCorp Vault — Simulasi Docker Compose (Single Node & Multi Node 3-Node HA)
 
 🌐 **Bahasa / Language:** **🇮🇩 Bahasa Indonesia (Default)** | [🇬🇧 English](./README.en.md)  
+🛠️ **Cheatsheet CLI & Troubleshooting:** [TROUBLESHOOTING-CHEATSHEET.md](./TROUBLESHOOTING-CHEATSHEET.md) | [English](./TROUBLESHOOTING-CHEATSHEET.en.md)  
 📚 **Dokumentasi Resmi HashiCorp Vault:** [https://developer.hashicorp.com/vault](https://developer.hashicorp.com/vault)
 
 Proyek ini menyediakan simulasi [**HashiCorp Vault**](https://developer.hashicorp.com/vault) berbasis Docker Compose yang siap dipakai, dilengkapi bash script `install.sh`, `install-docker.sh`, `start.sh`, dan `stop.sh` untuk instalasi satu baris (`curl`), pengecekan/instalasi otomatis Docker & Docker Compose, serta pemilihan arsitektur **Single Node (1 Node)** maupun **Multi Node High Availability (3 Node Raft + HAProxy Load Balancer)** yang sudah dikonfigurasi agar **dapat diakses dari host lain di jaringan (LAN/VPN/Remote)**.
@@ -80,25 +81,27 @@ Mensimulasikan arsitektur produksi High Availability (HA) dengan toleransi kegag
 
 ```text
 .
-├── .env.example                 # Template konfigurasi environment
-├── .gitignore                   # Mencegah file .env & folder keys/ masuk ke git
-├── docker-compose.single.yml    # Compose untuk Vault Single Node
-├── docker-compose.multi.yml     # Compose untuk Vault Multi Node (3 Node + HAProxy)
-├── install.sh                   # Script one-line installer Vault (Single / Multi Node) via curl
-├── install-docker.sh            # Script universal cek & install Docker + Docker Compose (semua OS Linux)
-├── start.sh                     # Script bash untuk menjalankan Vault (Single / Multi)
-├── stop.sh                      # Script bash untuk menghentikan / reset Vault
+├── .env.example                     # Template konfigurasi environment
+├── .gitignore                       # Mencegah file .env & folder keys/ masuk ke git
+├── docker-compose.single.yml        # Compose untuk Vault Single Node
+├── docker-compose.multi.yml         # Compose untuk Vault Multi Node (3 Node + HAProxy)
+├── install.sh                       # Script one-line installer Vault (Single / Multi Node) via curl
+├── install-docker.sh                # Script universal cek & install Docker + Docker Compose (semua OS Linux)
+├── start.sh                         # Script bash untuk menjalankan Vault (Single / Multi)
+├── stop.sh                          # Script bash untuk menghentikan / reset Vault
 ├── config/
 │   ├── single/
-│   │   └── vault.hcl            # Konfigurasi Vault Single Node
+│   │   └── vault.hcl                # Konfigurasi Vault Single Node
 │   └── multi/
-│       ├── vault-1.hcl          # Konfigurasi Node 1 (Raft + retry_join)
-│       ├── vault-2.hcl          # Konfigurasi Node 2 (Raft + retry_join)
-│       ├── vault-3.hcl          # Konfigurasi Node 3 (Raft + retry_join)
-│       └── haproxy.cfg          # Konfigurasi Load Balancer HAProxy
-├── keys/                        # (Otomatis dibuat saat --auto-init) Menyimpan unseal keys & root token
-├── README.md                    # Dokumentasi Bahasa Indonesia (Default)
-└── README.en.md                 # Dokumentasi Bahasa Inggris (English)
+│       ├── vault-1.hcl              # Konfigurasi Node 1 (Raft + retry_join)
+│       ├── vault-2.hcl              # Konfigurasi Node 2 (Raft + retry_join)
+│       ├── vault-3.hcl              # Konfigurasi Node 3 (Raft + retry_join)
+│       └── haproxy.cfg              # Konfigurasi Load Balancer HAProxy
+├── keys/                            # (Otomatis dibuat saat --auto-init) Menyimpan unseal keys & root token
+├── README.md                        # Dokumentasi Bahasa Indonesia (Default)
+├── README.en.md                     # Dokumentasi Bahasa Inggris (English)
+├── TROUBLESHOOTING-CHEATSHEET.md    # Cheatsheet CLI & Panduan Troubleshooting (Bahasa Indonesia)
+└── TROUBLESHOOTING-CHEATSHEET.en.md # CLI Cheatsheet & Troubleshooting Guide (English)
 ```
 
 ---
