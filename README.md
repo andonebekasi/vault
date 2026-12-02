@@ -80,6 +80,7 @@ Mensimulasikan arsitektur produksi High Availability (HA) dengan toleransi kegag
 ├── .gitignore                   # Mencegah file .env & folder keys/ masuk ke git
 ├── docker-compose.single.yml    # Compose untuk Vault Single Node
 ├── docker-compose.multi.yml     # Compose untuk Vault Multi Node (3 Node + HAProxy)
+├── install.sh                   # Script one-line installer Vault (Single / Multi Node) via curl
 ├── install-docker.sh            # Script universal cek & install Docker + Docker Compose (semua OS Linux)
 ├── start.sh                     # Script bash untuk menjalankan Vault (Single / Multi)
 ├── stop.sh                      # Script bash untuk menghentikan / reset Vault
@@ -98,6 +99,36 @@ Mensimulasikan arsitektur produksi High Availability (HA) dengan toleransi kegag
 ---
 
 ## 3. Cara Penggunaan (Start & Stop)
+
+### Instalasi Cepat via `curl` dari Repository (Single Node & Multi Node)
+
+Anda dapat langsung menginstall dan menjalankan Vault dari repository tanpa perlu `git clone` secara manual menggunakan `install.sh`. Script ini otomatis mengunduh seluruh konfigurasi & script ke direktori `./vault` (bisa diubah via `--dir`), memeriksa/menginstall **Docker & Docker Compose** bila belum terpasang, lalu menjalankan Vault sekaligus melakukan **auto-init & auto-unseal**.
+
+#### Single Node (1 Node + Raft Storage)
+```bash
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- single
+```
+
+#### Multi Node HA (3 Node Raft Cluster + HAProxy Load Balancer)
+```bash
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- multi
+```
+
+#### Opsi Tambahan saat Install via `curl`
+```bash
+# Tentukan direktori instalasi tujuan & IP server manual (misal IP LAN/VPN/Public)
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- multi --dir /opt/vault --host-ip 192.168.1.50
+
+# Jalankan tanpa auto-init (untuk latihan init & unseal manual via Web UI/CLI)
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- single --no-init
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- multi --no-init
+
+# Lewati pengecekan/instalasi otomatis Docker (jika Docker sudah pasti terpasang)
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- single --skip-docker
+
+# Hanya unduh file konfigurasi & script tanpa langsung menjalankan container
+curl -fsSL https://raw.githubusercontent.com/andonebekasi/vault/main/install.sh | bash -s -- --download-only --dir ./vault
+```
 
 ### Prasyarat
 - **Docker** dan **Docker Compose v2+** (`docker compose version`) terpasang dan berjalan.
